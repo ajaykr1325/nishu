@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nisha</title>
+    <style>
+        :root {
+            --cream: #fff8f2;
+            --peach: #ffe8d6;
+            --blush: #ffdde4;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-dark: #4a2d34;
+            --text-muted: #7c565f;
+            --accent: #e06377;
+            --accent-hover: #cf5165;
+            --gold: #f4a261;
+            --border-soft: rgba(224, 99, 119, 0.24);
+            --shadow: 0 12px 30px rgba(124, 86, 95, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(150deg, var(--cream) 0%, var(--peach) 50%, var(--blush) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.55;
+            padding: 24px 16px 48px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .panel {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        .badge {
+            display: inline-block;
+            background: #fff0e6;
+            color: #b05c3c;
+            border: 1px solid #f4cfb8;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 5vw, 2.25rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* #vibe match Photo Card */
+        .vibe-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .vibe-card {
+            width: 100%;
+            max-width: 340px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 22px;
+        }
+
+        .vibe-front,
+        .vibe-back {
+            width: 100%;
+            border-radius: 22px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .vibe-front {
+            background: linear-gradient(155deg, #ffffff 0%, #fff1f4 58%, #ffe7d6 100%);
+            border: 2px dashed rgba(224, 99, 119, 0.42);
+            box-shadow: var(--shadow);
+            padding: 64px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .vibe-tag {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .open-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #e06377 0%, #ef8496 100%);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 999px;
+            box-shadow: 0 8px 18px rgba(224, 99, 119, 0.28);
+        }
+
+        .vibe-back {
+            display: none;
+            background: #ffffff;
+            padding: 14px 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 16px 34px rgba(107, 68, 78, 0.16);
+            text-align: center;
+            position: relative;
+        }
+
+        .vibe-back::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 84px;
+            height: 20px;
+            background: rgba(255, 224, 194, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 2px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            min-height: 240px;
+            max-height: 360px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6da 0%, #ffd2dc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-placeholder {
+            display: none;
+            padding: 28px 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #6b414c;
+        }
+
+        .polaroid-caption {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+        }
+
+        .tap-close-hint {
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .vibe-card.is-open .vibe-front {
+            display: none;
+        }
+
+        .vibe-card.is-open .vibe-back {
+            display: block;
+            animation: cardReveal 0.4s ease forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: scale(0.94); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: clamp(1.2rem, 3.6vw, 1.5rem);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .section-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Three Sequential Mystery Cards */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+        @media (max-width: 660px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            min-height: 158px;
+            border-radius: 20px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        .step-front {
+            background: linear-gradient(155deg, #ffffff 0%, #fff2f5 100%);
+            border: 1.5px dashed rgba(224, 99, 119, 0.36);
+            box-shadow: 0 8px 20px rgba(124, 86, 95, 0.08);
+        }
+
+        .step-card:not(.is-locked):not(.is-open):hover {
+            transform: translateY(-3px);
+        }
+
+        .step-card.is-locked {
+            opacity: 0.58;
+            cursor: not-allowed;
+        }
+
+        .step-card.is-open {
+            background: linear-gradient(145deg, #ffe3ce 0%, #ffcbd5 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 10px 24px rgba(224, 99, 119, 0.16);
+            animation: cardReveal 0.35s ease forwards;
+        }
+
+        .step-label {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .step-status {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .step-card.is-locked .step-status {
+            color: var(--text-muted);
+        }
+
+        .step-message {
+            display: none;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.48;
+        }
+
+        .step-card.is-open .step-label,
+        .step-card.is-open .step-status {
+            display: none;
+        }
+
+        .step-card.is-open .step-message {
+            display: block;
+        }
+
+        /* Forgiveness Section */
+        .forgive-panel {
+            opacity: 0.62;
+            transition: opacity 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+        }
+
+        .forgive-panel.is-ready {
+            opacity: 1;
+            border: 2px solid rgba(224, 99, 119, 0.4);
+            transform: scale(1.01);
+        }
+
+        .forgive-question {
+            font-size: clamp(1.35rem, 4vw, 1.85rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .plead-text {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            min-height: 24px;
+            margin-bottom: 20px;
+        }
+
+        .button-arena {
+            position: relative;
+            width: 100%;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 12px;
+            border-radius: 18px;
+            background: rgba(255, 245, 242, 0.72);
+            border: 1px dashed rgba(224, 99, 119, 0.2);
+            overflow: hidden;
+        }
+
+        .btn {
+            border: none;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            padding: 13px 24px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.18s ease, background-color 0.2s ease, left 0.22s ease, top 0.22s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e06377 0%, #ef8496 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(224, 99, 119, 0.32);
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #cf5165 0%, #e57286 100%);
+            transform: scale(1.04);
+        }
+
+        .btn-no {
+            background: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid rgba(124, 86, 95, 0.25);
+            box-shadow: 0 6px 14px rgba(124, 86, 95, 0.1);
+            z-index: 3;
+        }
+
+        /* Closing Celebration Card */
+        .closing-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 6px;
+        }
+
+        .closing-box.is-visible {
+            display: flex;
+            animation: cardReveal 0.45s ease forwards;
+        }
+
+        .closing-message {
+            font-size: clamp(1.18rem, 3.6vw, 1.48rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            max-width: 520px;
+            line-height: 1.45;
+        }
+
+        .closing-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        footer {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <main class="container">
+        <!-- 1. Header -->
+        <section class="panel">
+            <span class="badge">Long distance se chhota sa note</span>
+            <h1>Nisha, sun na...</h1>
+            <p class="subtitle">
+                Haan pata hai tujhe jaan-bujhkar thoda chheda tha, par itni door hoke bhi tera gussa feel ho raha hai aur sach me bahut miss kar raha hu yaar.
+            </p>
+        </section>
+
+        <!-- 2. #vibe match Photo Flip Card -->
+        <section class="vibe-wrap">
+            <div class="vibe-card" id="vibeCard" role="button" tabindex="0" aria-label="Open vibe match photo">
+                <div class="vibe-front">
+                    <div class="vibe-tag">#vibe match</div>
+                    <span class="open-pill">Open it</span>
+                </div>
+                <div class="vibe-back">
+                    <div class="photo-frame">
+                        <img
+                            id="favPhoto"
+                            src="fav.jpeg"
+                            alt="Ajay and Nisha"
+                            style="width:100%; border-radius:8px; object-fit:cover;"
+                            onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='block';"
+                        >
+                        <div class="photo-placeholder" id="photoFallback">fav.jpeg same folder me rakho</div>
+                    </div>
+                    <div class="polaroid-caption">Best siblings vibe &mdash; Ajay &amp; Nisha</div>
+                    <div class="tap-close-hint">Tap to close</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Three Sequential Mystery Step Cards -->
+        <section class="panel">
+            <h2 class="section-title">3 mystery cards</h2>
+            <p class="section-hint" id="stepHint">Step 01 se start kar aur ek-ek karke khol</p>
+
+            <div class="steps-grid">
+                <div class="step-card step-front" id="stepCard1" data-step="1" role="button" tabindex="0">
+                    <div class="step-label">Step 01</div>
+                    <div class="step-status" id="status1">Tap to open</div>
+                    <p class="step-message">Haan, jaan-bujhkar chheda tha—par itna cute gussa koi karta hai kya?</p>
+                </div>
+
+                <div class="step-card step-front is-locked" id="stepCard2" data-step="2" role="button" tabindex="0">
+                    <div class="step-label">Step 02</div>
+                    <div class="step-status" id="status2">Locked</div>
+                    <p class="step-message">Abb nhi karunga pakka, tu meri favourite behan hai Nishu</p>
+                </div>
+
+                <div class="step-card step-front is-locked" id="stepCard3" data-step="3" role="button" tabindex="0">
+                    <div class="step-label">Step 03</div>
+                    <div class="step-status" id="status3">Locked</div>
+                    <p class="step-message">Chal ek Dairy Milk chocolate khilaunga pakka</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Forgiveness Section -->
+        <section class="panel forgive-panel" id="forgivePanel">
+            <div id="askContent">
+                <h2 class="forgive-question">Toh phir, chhedna maaf?</h2>
+                <p class="plead-text" id="pleadText">Pehle upar wale 3 cards khol le, phir decide karna.</p>
+
+                <div class="button-arena" id="buttonArena">
+                    <button type="button" class="btn btn-yes" id="yesBtn">Theek hai, Maaf Kiya</button>
+                    <button type="button" class="btn btn-no" id="noBtn">Nahi</button>
+                </div>
+            </div>
+
+            <div class="closing-box" id="closingBox">
+                <p class="closing-message">Pata tha mujhe! Tu mere bina 5 min bhi naraz nahi reh sakti. &mdash; Ajay</p>
+                <p class="closing-sub">Ab jaldi se ek smile wala message bhej de!</p>
+                <button type="button" class="btn btn-yes" id="confettiBtn">Thoda aur confetti</button>
+            </div>
+        </section>
+
+        <footer>For Nisha &bull; From Ajay</footer>
+    </main>
+
+    <script>
+        (function () {
+            // 1. #vibe match Photo Card Toggle
+            var vibeCard = document.getElementById("vibeCard");
+            function toggleVibe() {
+                vibeCard.classList.toggle("is-open");
+            }
+            vibeCard.addEventListener("click", toggleVibe);
+            vibeCard.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleVibe();
+                }
+            });
+
+            // 2. Sequential Mystery Step Cards
+            var unlockedStep = 1;
+            var openedCount = { 1: false, 2: false, 3: false };
+            var stepHint = document.getElementById("stepHint");
+            var forgivePanel = document.getElementById("forgivePanel");
+            var pleadText = document.getElementById("pleadText");
+
+            var cards = [
+                document.getElementById("stepCard1"),
+                document.getElementById("stepCard2"),
+                document.getElementById("stepCard3")
+            ];
+
+            function handleStepClick(card) {
+                var step = parseInt(card.getAttribute("data-step"), 10);
+                if (step > unlockedStep) {
+                    stepHint.textContent = "Pehle Step 0" + unlockedStep + " khol na!";
+                    return;
+                }
+
+                card.classList.add("is-open");
+                openedCount[step] = true;
+
+                if (step === 1 && unlockedStep < 2) {
+                    unlockedStep = 2;
+                    cards[1].classList.remove("is-locked");
+                    document.getElementById("status2").textContent = "Tap to open";
+                    stepHint.textContent = "Badhiya! Ab Step 02 khol";
+                } else if (step === 2 && unlockedStep < 3) {
+                    unlockedStep = 3;
+                    cards[2].classList.remove("is-locked");
+                    document.getElementById("status3").textContent = "Tap to open";
+                    stepHint.textContent = "Last wala bacha hai — Step 03 khol!";
+                } else if (openedCount[1] && openedCount[2] && openedCount[3]) {
+                    stepHint.textContent = "Teeno khul gaye! Ab neeche wala sawaal dekh.";
+                    forgivePanel.classList.add("is-ready");
+                    pleadText.textContent = "Soch le, 'Nahi' wala button tikega nahi.";
+                }
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener("click", function () {
+                    handleStepClick(card);
+                });
+                card.addEventListener("keydown", function (e) {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleStepClick(card);
+                    }
+                });
+            });
+
+            // 3. Smooth Dodging "Nahi" Button inside its container
+            var noBtn = document.getElementById("noBtn");
+            var buttonArena = document.getElementById("buttonArena");
+            var dodgeMessages = [
+                "Arey itna bhi gussa mat kar Nisha!",
+                "Dairy Milk pakki hai yaar!",
+                "Pehle is button ko pakad ke dikha!",
+                "Chal ab maaf kar de na pls!"
+            ];
+            var dodgeCount = 0;
+
+            function dodgeNoButton() {
+                var arenaRect = buttonArena.getBoundingClientRect();
+                var btnRect = noBtn.getBoundingClientRect();
+
+                var padding = 10;
+                var maxLeft = Math.max(padding, arenaRect.width - btnRect.width - padding);
+                var maxTop = Math.max(padding, arenaRect.height - btnRect.height - padding);
+
+                var randomLeft = padding + Math.random() * (maxLeft - padding);
+                var randomTop = padding + Math.random() * (maxTop - padding);
+
+                noBtn.style.position = "absolute";
+                noBtn.style.left = Math.round(randomLeft) + "px";
+                noBtn.style.top = Math.round(randomTop) + "px";
+
+                pleadText.textContent = dodgeMessages[dodgeCount % dodgeMessages.length];
+                dodgeCount += 1;
+            }
+
+            noBtn.addEventListener("mouseover", dodgeNoButton);
+            noBtn.addEventListener("touchstart", function (e) {
+                e.preventDefault();
+                dodgeNoButton();
+            }, { passive: false });
+            noBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                dodgeNoButton();
+            });
+
+            // 4. Lightweight HTML5 Canvas Confetti
+            var canvas = document.getElementById("confettiCanvas");
+            var ctx = canvas.getContext("2d");
+            var confettiPieces = [];
+            var confettiRunning = false;
+            var palette = ["#e06377", "#f4a261", "#ffd166", "#ff99ac", "#ffffff", "#ffe5d9"];
+
+            function sizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            sizeCanvas();
+            window.addEventListener("resize", sizeCanvas);
+
+            function spawnConfetti(amount) {
+                for (var i = 0; i < amount; i++) {
+                    confettiPieces.push({
+                        x: canvas.width * 0.5 + (Math.random() - 0.5) * 180,
+                        y: canvas.height * 0.65,
+                        w: 6 + Math.random() * 6,
+                        h: 5 + Math.random() * 6,
+                        vx: (Math.random() - 0.5) * 12,
+                        vy: -9 - Math.random() * 11,
+                        g: 0.34 + Math.random() * 0.14,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.25,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: 1
+                    });
+                }
+                if (!confettiRunning) {
+                    confettiRunning = true;
+                    requestAnimationFrame(renderConfetti);
+                }
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                var nextPieces = [];
+
+                for (var i = 0; i < confettiPieces.length; i++) {
+                    var p = confettiPieces[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.g;
+                    p.vx *= 0.99;
+                    p.angle += p.spin;
+                    if (p.y > canvas.height * 0.8) {
+                        p.alpha -= 0.025;
+                    }
+
+                    if (p.alpha > 0.02 && p.y < canvas.height + 30) {
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.angle);
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                        nextPieces.push(p);
+                    }
+                }
+
+                confettiPieces = nextPieces;
+                if (confettiPieces.length > 0) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    confettiRunning = false;
+                }
+            }
+
+            // 5. Yes Button -> Show Closing Card + Confetti
+            var yesBtn = document.getElementById("yesBtn");
+            var askContent = document.getElementById("askContent");
+            var closingBox = document.getElementById("closingBox");
+            var confettiBtn = document.getElementById("confettiBtn");
+
+            yesBtn.addEventListener("click", function () {
+                askContent.style.display = "none";
+                closingBox.classList.add("is-visible");
+                forgivePanel.classList.add("is-ready");
+                spawnConfetti(130);
+                setTimeout(function () {
+                    spawnConfetti(80);
+                }, 300);
+            });
+
+            confettiBtn.addEventListener("click", function () {
+                spawnConfetti(100);
+            });
+        })();
+    </script>
+</body>
+</html>
